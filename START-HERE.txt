@@ -1,0 +1,137 @@
+NFG 1: NOTES FOR GOATS
+Browser edition 1.0   /   From Broadway to the house
+
+GET STARTED
+
+1. Extract the entire ZIP. Keep the files together.
+2. Open index.html in a current browser with WebGL 2 and hardware acceleration.
+   A desktop or laptop is recommended. Give the first load time to finish.
+3. Pick Notes, Notas, Mentor or AI. Drag the character to rotate the preview.
+   Choose a shirt color. Start Story for guidance or Free Roam to explore.
+4. Use the Menu button or Esc to return home, change characters, check your
+   notebook, adjust graphics or open How to play.
+
+CONTROLS
+
+W A S D        Walk relative to the camera. In a vehicle, accelerate, steer
+               and reverse. Up and down arrows also move you.
+Drag           Hold the mouse button and drag to look around.
+Left / right   Turn the view on foot and steer when driving.
+Shift          Run.
+E              Follow the on-screen prompt. Use doors, speak to your guide,
+               enter or exit vehicles, operate the lift and collect lessons.
+Space          Jump on foot. Brake while driving. Shoot on the court.
+V              Change between first and third person on foot.
+M              Open the travel map. Select a stop or return to the objective.
+Esc            Pause or close a panel.
+?              Open the control guide.
+
+On a touchscreen, use the left stick and swipe across the view. Tap Use or
+the action prompt. Hold Run to sprint. The yellow button changes with the
+activity. Landscape orientation gives you more space.
+
+THE GUIDED ROUTE
+
+1. Walk up to your guide on Broadway. Press E, read the introduction and close
+   it. At the south side of the building press E by the stairs. Visit the
+   original Black Room. Use E by the door to come back outside.
+2. Cross the street and go south to the court. Enter from the road through
+   the low opening in the middle of the west fence. A ball appears.
+   Hold Space or Shoot. The camera aims at the nearer basket. Release in
+   the green zone. Each basket earns two points. Try again if you miss.
+3. Get in the blue SUV. Drive north to the crossroads and turn left. Follow
+   the road west. Use short steering inputs. Stop on the road outside the
+   house, press Space to brake, then E to get out.
+4. Approach the front lift, press E and choose a floor. The side door is
+   accessible by the northeast terrace stairs. Inside, use the landing near
+   the central stairs to go up or down. Find the lift at the north end of
+   the basement corridor. Street exit takes you back to the front drive.
+5. Collect all nine course notes. Follow the colored dots. Use E beside
+   a door, let it swing open, walk inside, then use E to read the lesson.
+   Solid white dots show door locations. Open doors turn mint green.
+   Pick any order. The Purple Room opens from inside the Blue Room.
+
+   Basement      Black, gym, pool, movie room, bedroom, storage and laundry
+   Ground floor  Red, Orange, Yellow and White
+   Top floor     Green, Blue, Purple and Pink
+
+6. Use Menu → Course notebook to review saved lessons and open the website.
+   Free Roam also has a garage behind Broadway, a second court by the house,
+   two trucks, a tractor, a mower, the teepee, the gas station, the church
+   and a waterfront viewpoint. Use M to travel straight to a vehicle.
+   When taking a car from the enclosed garage, it pulls out to the road.
+
+PROGRESS AND TROUBLESHOOTING
+
+Story checkpoints, character, color, basket count and notes save locally in
+your browser when storage is available. Free Roam shares the notebook and
+score. It leaves your story checkpoint in place. Vehicle positions and open
+doors last for the current play session. Use Menu → Restart story to reset.
+
+Use M if the camera is in a tight space or you want to return to a landing.
+Try V in narrow rooms. Switch Graphics to Performance in Menu for a lower
+pixel count and reduced shadows. This map is detailed. Rendering speed and
+available memory depend on your device. Avoid private browsing if you want
+progress to persist. A different browser or website address has its own save.
+If a file preview shows code or an empty page, first extract everything and
+open the actual index.html in your browser. Check that all JS files are there.
+
+USING THIS ON YOUR WEBSITE
+
+Upload the contents of this folder together to a game/ subfolder in your
+website. Keep filenames and capitalization unchanged. Link to game/index.html
+from your existing homepage. A plain link is enough.
+
+<a href="./game/index.html">Play NFG 1: Notes For Goats</a>
+
+For an embedded version use an iframe with room for the full screen.
+
+<iframe src="./game/index.html" title="NFG 1: Notes For Goats"
+  style="width:100%;height:85vh;border:0" allowfullscreen></iframe>
+
+The runtime is local. No build command, account, API key or CDN is required.
+Only the optional link in the notebook opens the website. For a local HTTP
+test, run python -m http.server 8000 from the extracted game directory
+and open http://localhost:8000/ in a browser.
+
+EDITING AND EXPORTING
+
+Open characters.html to save any of the four rigged GLBs separately.
+Each is based on the uploaded geometry and has a weighted 16-joint skeleton.
+The JS pose function animates the joints at runtime. GLB exports include the
+bind pose and skeleton. The gameplay animations run in the browser.
+
+index.html   Menu, loading state, buttons and HUD.
+style.css    Layout, fonts, color theme and responsive controls.
+play.js      Roster, colors, missions, notes, vehicles, door pivots, map,
+             activities, collision checks, input and game state.
+world.js     Rendering, glTF loading, materials, animation and navigation.
+nav.js       Compressed collision slices from the revised Blender scene.
+levels.js    Street, court and terrace surface heights.
+engine.js    Local Three.js, GLTFLoader, SkeletonUtils and meshoptimizer.
+textures.js  Embedded images for offline loading.
+home.js, outside.js, main.js, upstairs.js and downstairs.js
+             Compressed mesh packs derived from the updated nfg map.blend.
+notes.js, notas.js, mentor.js and ai.js
+             The four rigged GLBs, compressed for the browser.
+
+The encoded asset packs are generated data. Keep your original Blender
+project as the master for modeling. The game uses optimized copies of the
+scene geometry and images. The ship is placed in the water, the court
+entrances and basket heights are adapted for play, and some materials have
+web-specific colors. The room notes are editable educational prompts.
+The original Blender project and source production textures are not included.
+
+SCOPE
+
+This is a single-player browser game. You can move freely in the playable
+areas. Interactions appear at marked doors, vehicles, the guide, courts,
+lesson locations and activity points. Background buildings and decorative
+props remain scenery. The ship is a landmark. The front lift, Broadway
+stairs and exterior thresholds use short transitions. Indoor room doors
+open in place. Walking and driving use floor collision maps and arcade
+vehicle handling. The guide is a stationary NPC. There is no traffic or
+multiplayer simulation.
+
+The game includes the original model assets provided for this project and
+local third-party software and fonts. See the included license notices.
