@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#100e20">
+<title>NFG 1: Notes For Goats</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="galaxy"><canvas id="stars"></canvas></div>
+<canvas id="screen"></canvas>
+<main id="home">
+ <header><div class="brand"><b>NFG <em>1</em></b><span>NOTES<br>FOR GOATS</span></div><div class="links"><button id="guide">How to play <kbd>?</kbd></button><button id="sound" title="Toggle sound">Sound on</button></div></header>
+ <section id="select">
+ <div class="kicker"><i></i> BROADWAY &nbsp; / &nbsp; CHAPTER 01</div>
+ <h1>CHOOSE YOUR<br><strong>CHARACTER</strong></h1>
+ <div id="faces"></div>
+ <div id="shirtLabel">Shirt color <span id="colorName"></span></div>
+ <div id="swatches"></div>
+ <div id="go"><button id="story" class="gold" disabled>Loading…</button><button id="roam" disabled>Free roam</button></div>
+ <div id="status" role="status">Preparing the characters…</div>
+ </section>
+ <section id="identity"><div class="kicker" id="heroRole"></div><div id="heroName"></div></section>
+ <div id="spinHint">↔ &nbsp; Drag to rotate</div>
+</main>
+<div id="hud" hidden>
+ <div id="task" class="glass"><div class="kicker" id="chapter"></div><b id="objective"></b><small id="hint"></small></div>
+ <div id="toolbar"><button id="cam">View <kbd>V</kbd></button><button id="atlas">Map <kbd>M</kbd></button><button id="pause">Menu <kbd>Esc</kbd></button></div>
+ <div id="pin"><span></span></div>
+ <div id="radar"><canvas id="mini" width="360" height="360"></canvas><b id="district"></b></div>
+ <div id="action" hidden></div><div id="toast" hidden aria-live="polite"></div>
+ <div id="stat"></div>
+ <div id="bar" hidden><small>Release in the green</small><div><i></i><b id="cursor"></b></div></div>
+ <div id="touch"><div id="stick"><i></i></div><button id="use">Use</button><button id="space">Jump</button><button id="run">Run</button></div>
+</div>
+<div id="modal" hidden><article><button id="close" aria-label="Close">×</button><div id="dialog"></div></article></div>
+<div id="fade"></div>
+<script>
+window.addEventListener('error',e=>{
+ const s=document.getElementById('status');
+ if(e.message&&s&&!document.getElementById('home').hidden){
+  s.textContent='Check that you extracted every file and enabled hardware acceleration in a WebGL 2 browser.';
+ }
+});
+</script>
+<script src="engine.js"></script>
+<script src="nav.js"></script>
+<script src="levels.js"></script>
+<script src="world.js"></script>
+<script src="play.js"></script>
+</body>
+</html>

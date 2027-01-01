@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFG 1 • Character rigs</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{padding:7vh 8vw;overflow:auto;touch-action:pan-y;background:radial-gradient(ellipse at 60% 35%,#302454,#100f21 70%);min-height:100vh}
+section{display:flex;flex-wrap:wrap;gap:1em}button{display:grid;gap:1em;justify-items:center;width:min(38vw,220px)}img{width:100%;height:180px;object-fit:cover;object-position:center top}p{max-width:53em}a{color:#ffc95c}
+</style></head><body>
+<div class="kicker">NFG 1 &nbsp; / &nbsp; Creator tools</div><h2>Character rigs</h2>
+<p>Choose a character to download the game’s GLB. In Blender, use File → Import → glTF 2.0. The skeleton and skin weights are included. The game animates the joints in world.js during play.</p>
+<section id="characters"></section>
+<p id="info" role="status">These exports use the default shirt materials.</p>
+<a href="index.html">Open the game →</a>
+<script>
+const files={},asset=(name,text)=>files[name]=text;
+for(const [id,title,n] of [['notes','Notes',682],['notas','Notas',683],['mentor','Mentor',684],['ai','AI',936]]){
+ const btn=document.createElement('button');btn.innerHTML='<img alt="" src="'+n+'.webp">'+title+'  ↓  GLB';
+ btn.onclick=async()=>{
+  const status=document.getElementById('info');btn.disabled=true;
+  try{
+   if(!files[id])await new Promise((yes,no)=>{const s=document.createElement('script');s.src=id+'.js';s.onload=yes;s.onerror=no;document.head.append(s)});
+   const b=atob(files[id]),zip=new Uint8Array(b.length);for(let i=0;i<b.length;i++)zip[i]=b.charCodeAt(i);
+   const glb=await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream('gzip'))).blob();
+   const url=URL.createObjectURL(glb),link=document.createElement('a');link.href=url;link.download='NFG-'+title+'.glb';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+   status.textContent='Exported '+title+' · '+(glb.size/1048576).toFixed(1)+' MB'
+  }catch(e){status.textContent='Could not export. Check that all the files were extracted into the same folder and try a current browser.'}
+  btn.disabled=false
+ };document.getElementById('characters').append(btn)
+}
+</script></body></html>
